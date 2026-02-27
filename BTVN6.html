@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const generateRankingReport = (minMatches, players) => {
+            return players
+                .filter(p => p.matches >= minMatches) 
+                .map(p => { 
+                    const perf = Number(((p.goals + p.assists) / p.matches).toFixed(2));
+                    const eff = perf - (p.yellowCards / p.matches) * 10;
+                    return { ...p, performanceScore: perf, efficiencyScore: eff };
+                })
+                .sort((a, b) => { 
+                    if (b.efficiencyScore !== a.efficiencyScore) return b.efficiencyScore - a.efficiencyScore;
+                    if (b.performanceScore !== a.performanceScore) return b.performanceScore - a.performanceScore;
+                    if (b.goals !== a.goals) return b.goals - a.goals;
+                    return 0; 
+                });
+        };
+    </script>
+</body>
+
+</html>
